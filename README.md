@@ -16,7 +16,7 @@ Aplikasi web untuk mengelola tugas perkuliahan. Pengguna dapat memantau tenggat 
 - Laravel 12
 - Composer
 - Node.js dan npm
-- SQLite (bawaan) atau MySQL
+- MySQL
 
 ## Instalasi
 
@@ -47,15 +47,15 @@ Aplikasi web untuk mengelola tugas perkuliahan. Pengguna dapat memantau tenggat 
    php artisan key:generate
    ```
 
-4. Siapkan database:
+4. Buat database MySQL kosong, misalnya:
 
-   - **SQLite (bawaan):** buat file database jika belum ada:
+   ```sql
+   CREATE DATABASE db_aplikasi_manajemen
+       CHARACTER SET utf8mb4
+       COLLATE utf8mb4_unicode_ci;
+   ```
 
-     ```bash
-     php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
-     ```
-
-   - **MySQL:** buat database kosong, lalu atur `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`.
+   `.env.example` sudah menggunakan MySQL. Periksa dan sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` dengan konfigurasi server MySQL Anda.
 
 5. Atur kata sandi akun awal di `.env` sebelum menjalankan seeder:
 
