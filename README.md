@@ -109,6 +109,8 @@ Gunakan kata sandi yang diatur pada variabel `SEED_*_PASSWORD` di `.env`. Seeder
 
 ## Pengujian
 
+Tes otomatis menggunakan SQLite in-memory agar tidak mengubah database MySQL aplikasi.
+
 Jalankan tes dengan:
 
 ```bash
